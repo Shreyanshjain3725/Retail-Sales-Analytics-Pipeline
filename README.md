@@ -94,13 +94,4 @@ After successful execution, check the `reports/` folder for visual KPIs. The scr
 2. **Category Performance**: Maps out the top-grossing categories vs. units sold.
 3. **Data Quality Reliability**: Rejects an average of 4-6% of invalid records dynamically before they pollute BI tools.
 
----
 
-## 🔥 Resume Bullets
-
-Feel free to copy these directly to your resume under the Experience/Projects section for **Data Engineering** roles!
-
-- **Architected an end-to-end Python/SQL ETL pipeline** to ingest, process, and normalize unstructured retail sales data into a Medallion-patterned Star Schema (fact & dimension tables).
-- **Built automated CI/CD workflows using GitHub Actions** to trigger daily cloud execution of the pipeline, dynamically generating and deploying a live web dashboard (GitHub Pages) for business intelligence reporting.
-- **Implemented rigorous data validation checks using Pandas** to handle implicit missing values, standardize varied date formats, and filter out duplicated/anomalous transactions, vastly improving data reliability for downstream consumers.
-- **Integrated an offline Gold-layer analytics engine** utilizing Matplotlib and custom HTML bindings to visually map out Monthly Recurring Revenue (MRR), Top-Selling Products, and Customer Retention KPIs.
