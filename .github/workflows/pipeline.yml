@@ -9,9 +9,21 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
@@ -33,15 +45,16 @@ jobs:
       - name: Run ETL Pipeline
         run: python main.py
         env:
-          # In a real environment, you'd define these in repository secrets
-          # DB_HOST: ${{ secrets.DB_HOST }}
-          # DB_USER: ${{ secrets.DB_USER }}
-          # DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          # DB_NAME: ${{ secrets.DB_NAME }}
           ENVIRONMENT: "CI/CD"
 
-      - name: Archive Reports
-        uses: actions/upload-artifact@v3
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: sales-reports
-          path: reports/*.png
+          path: './reports'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

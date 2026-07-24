@@ -26,6 +26,10 @@ def main():
         # Step 4: Visualize
         plot_visualizations(kpis)
         
+        # Step 4.5: Generate HTML Dashboard
+        from src.dashboard import generate_dashboard
+        generate_dashboard(kpis)
+        
         # Step 5: Load to MySQL Database (Silver/Gold layer physicalization)
         # Note: If MySQL is not set up locally, this step will log an error but won't crash the program entirely
         # due to our try-catch in load.py.
